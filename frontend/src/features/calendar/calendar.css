@@ -1,0 +1,27 @@
+.calendar-panel { min-width: 0; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); overflow: hidden; }
+.calendar-page > .notice { margin-bottom: 13px; }
+.calendar-toolbar, .calendar-navigation, .calendar-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.calendar-toolbar { justify-content: space-between; padding: 15px; gap: 11px; }
+.calendar-navigation h2 { margin-inline: 5px; font-weight: 800; font-size: clamp(1rem, 2.1vw, 1.35rem); }
+.calendar-navigation .button { min-height: 38px; }
+.calendar-panel .fc { --fc-border-color: var(--border); --fc-page-bg-color: var(--surface); --fc-neutral-bg-color: var(--surface-subtle); --fc-today-bg-color: var(--accent-soft); --fc-list-event-hover-bg-color: var(--surface-subtle); --fc-highlight-color: var(--blue-soft); }
+.calendar-panel .fc .fc-scrollgrid { border-inline: 0; }
+.calendar-panel .fc a { cursor: pointer; }
+.calendar-panel .fc .fc-col-header-cell { background: var(--surface-subtle); }
+.calendar-panel .fc .fc-col-header-cell-cushion { padding: 8px 2px; font-size: .85rem; }
+.calendar-panel .fc .fc-daygrid-day-frame { min-height: 86px; }
+.calendar-panel .fc .fc-daygrid-day-number { color: var(--muted); font-size: .86rem; }
+.calendar-panel .fc .fc-day-today .fc-daygrid-day-number { color: var(--accent); font-weight: 800; }
+.calendar-panel .fc .fc-event { cursor: pointer; }
+.calendar-legend { display: flex; flex-wrap: wrap; gap: 10px 18px; padding: 13px 15px; color: var(--muted); font-size: .85rem; }
+.calendar-legend span { display: flex; align-items: center; gap: 6px; }
+.calendar-legend i { width: 9px; height: 9px; border-radius: 3px; }
+.event-form { display: grid; gap: 14px; }
+.event-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.event-fields input[type='color'] { padding: 5px; }
+@media (max-width: 600px) {
+  .calendar-toolbar { padding: 10px; }
+  .calendar-panel .fc .fc-daygrid-day-frame { min-height: 70px; }
+  .calendar-panel .fc .fc-col-header-cell-cushion, .calendar-panel .fc .fc-daygrid-event { font-size: .75rem; }
+  .event-fields { grid-template-columns: minmax(0, 1fr); }
+}
