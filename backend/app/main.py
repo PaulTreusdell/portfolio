@@ -10,7 +10,9 @@ from starlette.staticfiles import StaticFiles
 
 from app.config import get_settings
 from app.routes.data import router
+from app.routes.stocks import router as stocks_router
 from app.services.datasets import DataError
+from app.services.stock_sources import StockSourceUnavailable
 
 app = FastAPI(title="Developer Playground API", version="1.0.0")
 app.add_middleware(
@@ -18,13 +20,32 @@ app.add_middleware(
     allow_origins=get_settings().cors_origins,
     allow_methods=["GET", "POST"],
     allow_headers=["Content-Type"],
+    expose_headers=["Retry-After"],
 )
 app.include_router(router, prefix="/api/data", tags=["Data Cleaning Studio"])
+app.include_router(stocks_router, prefix="/api/stocks", tags=["Stock Research"])
 
 
 @app.exception_handler(DataError)
 async def invalid_dataset(_: Request, error: DataError) -> JSONResponse:
     return JSONResponse({"detail": str(error)}, status_code=400)
+
+
+@app.exception_handler(StockSourceUnavailable)
+async def stock_source_unavailable(_: Request, error: StockSourceUnavailable) -> JSONResponse:
+    sources = {
+        "sec": "SEC EDGAR",
+        "gdelt": "GDELT",
+        "nasdaq": "Nasdaq Trader",
+        "yahoo": "Yahoo Finance",
+        "yahoo-news": "Yahoo Finance news",
+    }
+    source = sources.get(error.provider, "The data provider")
+    return JSONResponse(
+        {"detail": f"{source} is temporarily unavailable."},
+        status_code=503,
+        headers={"Retry-After": str(error.retry_after)},
+    )
 
 
 @app.get("/api/health")

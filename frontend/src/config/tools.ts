@@ -1,4 +1,4 @@
-import { CalendarDays, Database, Table2 } from 'lucide-react'
+import { CalendarDays, Database, Table2, TrendingUp } from 'lucide-react'
 import { lazy } from 'react'
 
 export const tools = [
@@ -28,5 +28,14 @@ export const tools = [
     icon: Database,
     color: 'blue',
     Page: lazy(() => import('../features/sql-analyzer/SqlAnalyzerPage')),
+  },
+  {
+    name: 'Stock Research',
+    slug: 'stocks',
+    description: 'Look up U.S. stocks and explore price history, company financials, and news sentiment.',
+    category: 'Finance',
+    icon: TrendingUp,
+    color: 'mint',
+    Page: lazy(() => import('../features/stocks/StocksPage')),
   },
 ]

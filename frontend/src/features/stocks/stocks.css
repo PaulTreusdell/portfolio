@@ -1,0 +1,188 @@
+.stock-page .page-heading { margin-bottom: 22px; }
+
+.stock-panel {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.stock-panel-content { display: grid; align-content: start; gap: 12px; padding: 18px 20px; }
+.stock-panel h3 { font-size: 1.14rem; font-weight: 800; letter-spacing: -.02em; }
+#stock-price + .stock-note { margin-top: 3px; }
+.stock-note { color: var(--muted); line-height: 1.5; font-size: .84rem; }
+.stock-note .text-link { font-size: inherit; }
+
+.stock-search form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 10px;
+  max-width: 620px;
+}
+
+.stock-search input { min-height: 42px; }
+.stock-matches { display: grid; max-width: 620px; border-top: 1px solid var(--border); }
+.stock-matches button {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  gap: 4px 12px;
+  text-align: left;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.stock-matches button:hover { background: var(--surface-subtle); }
+.stock-matches strong { color: var(--accent); }
+.stock-matches span { color: var(--muted); }
+
+.stock-results { display: grid; gap: 16px; margin-top: 24px; }
+.stock-company {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.stock-company h2 {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+}
+.stock-symbol { color: var(--accent); font-size: .82rem; font-weight: 750; }
+.stock-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+.stock-company-details { padding: 14px; }
+.stock-detail-tabs {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 420px);
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-subtle);
+}
+.stock-detail-tabs::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 4px auto 4px 4px;
+  width: calc(50% - 4px);
+  border-radius: 5px;
+  background: var(--accent-soft);
+  transition: transform 180ms ease;
+}
+.stock-detail-tabs[data-active='financials']::before { transform: translateX(100%); }
+.stock-detail-tabs button {
+  min-width: 0;
+  min-height: 42px;
+  padding: 5px;
+  color: var(--muted);
+  font-size: .88rem;
+  font-weight: 700;
+}
+.stock-detail-tabs button[aria-selected='true'] { color: var(--accent); }
+.stock-detail-pane {
+  min-width: 0;
+  margin-top: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.stock-detail-pane:not([hidden]) { animation: stock-detail-in 180ms ease-out; }
+#stock-detail-profile { --stock-slide-offset: -12px; }
+#stock-detail-financials { --stock-slide-offset: 12px; }
+@keyframes stock-detail-in {
+  from { opacity: .6; transform: translateX(var(--stock-slide-offset)); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.stock-detail-widget {
+  --tv-widget-background-color: transparent;
+  --tv-widget-accent-color: var(--accent);
+  --tv-widget-text-color: var(--text);
+  --tv-widget-font-family: var(--font-sans, 'Inter Variable', sans-serif);
+  padding: 8px;
+}
+.stock-detail-widget :is(tv-company-profile, tv-fundamental-data) {
+  display: block;
+  width: 100%;
+}
+.stock-detail-widget tv-company-profile { min-height: 180px; }
+.stock-detail-widget tv-fundamental-data { min-height: 425px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stock-detail-tabs::before { transition: none; }
+  .stock-detail-pane:not([hidden]) { animation: none; }
+}
+
+.stock-source-error { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
+.stock-external { display: inline-flex; align-items: center; gap: 4px; justify-self: start; }
+
+.stock-score { display: flex; align-items: center; gap: 14px; }
+.stock-score strong {
+  font: 800 clamp(2rem, 5vw, 2.8rem)/1 'Manrope Variable', sans-serif;
+  letter-spacing: -.06em;
+}
+.stock-score span { font-weight: 700; font-size: .88rem; }
+.stock-breakdown > div {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface-subtle);
+}
+.stock-tone-positive { background: var(--accent); }
+.stock-tone-neutral { background: var(--muted); }
+.stock-tone-negative { background: var(--danger); }
+.stock-breakdown,
+.stock-revenue-metrics { display: grid; gap: 8px; }
+.stock-breakdown { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.stock-revenue-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.stock-breakdown dt,
+.stock-revenue-metrics dt { color: var(--muted); font-size: .8rem; }
+.stock-breakdown dt { display: flex; align-items: center; gap: 5px; }
+.stock-breakdown dt > span { width: 8px; height: 8px; flex-shrink: 0; border-radius: 50%; }
+.stock-breakdown dd,
+.stock-revenue-metrics dd { font-weight: 800; font-variant-numeric: tabular-nums; }
+.stock-revenue-metrics dd { font-size: 1.24rem; overflow-wrap: anywhere; }
+.stock-revenue-fallback {
+  max-height: 320px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.stock-widget { padding: 0 8px 7px; }
+.stock-widget-chart {
+  height: 420px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-subtle);
+}
+.stock-widget-chart .tradingview-widget-copyright { font-size: .8rem; }
+.stock-widget-chart .tradingview-widget-copyright a { color: var(--muted); }
+.stock-widget-profile { height: 360px; }
+.stock-widget-financials { height: 550px; }
+.stock-widget .tradingview-widget-container { height: 100%; }
+.stock-widget .tradingview-widget-container__widget { height: calc(100% - 28px); }
+.stock-widget .tradingview-widget-copyright { min-height: 28px; padding: 4px; text-align: center; }
+
+@media (max-width: 740px) {
+  .stock-grid { grid-template-columns: minmax(0, 1fr); }
+  .stock-widget-chart { height: 350px; }
+}
+
+@media (max-width: 460px) {
+  .stock-search form { grid-template-columns: minmax(0, 1fr); }
+  .stock-panel-content { padding: 14px; }
+}
